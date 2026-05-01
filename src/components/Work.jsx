@@ -6,30 +6,98 @@ const works = [
     title: "Footsync",
     desc: "Front-end · React, Tailwind",
     href: "https://footsync-app.vercel.app/",
-    gradient: "linear-gradient(135deg,#ff4d1f,#ffb347)",
+    image: "/images/footsync.png",
+    tags: ["React", "Tailwind"],
+    size: "large",
+    backDesc:
+      "A modern football-themed front-end app built with React and Tailwind. Features responsive layouts and smooth animations.",
   },
   {
     year: "2024",
     title: "Aromatherapy",
     desc: "Front-end · Branding",
-    href: "#",
-    gradient: "linear-gradient(135deg,#1a4cff,#7ee8fa)",
+    href: "https://footsync-app.vercel.app/",
+    image: "/images/footsync.png",
+    tags: ["HTML", "CSS", "Branding"],
+    size: "small",
+    backDesc:
+      "Brand identity and front-end development for an aromatherapy product line with a clean organic aesthetic.",
   },
   {
     year: "2023",
     title: "Brand System",
     desc: "Logo · Identity",
-    href: "#",
-    gradient: "linear-gradient(135deg,#0e0e0e,#6b6b6b)",
+    href: "https://footsync-app.vercel.app/",
+    image: "/images/footsync.png",
+    tags: ["Logo", "Identity"],
+    size: "small",
+    backDesc:
+      "Full brand system design including logo, typography, and color guidelines.",
   },
   {
     year: "2023",
     title: "Poster Series",
     desc: "Print · Editorial",
-    href: "#",
-    gradient: "linear-gradient(135deg,#22c55e,#facc15)",
+    href: "https://footsync-app.vercel.app/",
+    image: "/images/footsync.png",
+    tags: ["Print", "Editorial"],
+    size: "large",
+    backDesc:
+      "A bold editorial poster series exploring typographic composition and contrast.",
   },
 ];
+
+function Card({ item }) {
+  const isLarge = item.size === "large";
+
+  return (
+    <div className={`card ${isLarge ? "card--large" : ""}`}>
+      {/* IMAGE */}
+      <div className="card__bg">
+        <img src={item.image} alt={item.title} />
+      </div>
+
+      {/* DARK OVERLAY */}
+      <div className="card__overlay" />
+
+      {/* CONTENT */}
+      <div className="card__content">
+        <div className="card__inner">
+          <div className="card__top">
+            <span>{item.year}</span>
+          </div>
+
+          <h3 className="card__title">{item.title}</h3>
+          <p className="card__desc">{item.desc}</p>
+
+          {/* HOVER CONTENT */}
+          <div className="card__hover">
+            <p className="card__back-desc">{item.backDesc}</p>
+
+            <ul className="card__tags">
+              {item.tags.map((tag) => (
+                <li key={tag}>{tag}</li>
+              ))}
+            </ul>
+
+            {item.href !== "#" ? (
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="card__cta"
+              >
+                View Project ↗
+              </a>
+            ) : (
+              <span className="card__cta disabled">Coming Soon</span>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function Work() {
   return (
@@ -40,49 +108,9 @@ export default function Work() {
     >
       <SectionHead num="03" label="Selected work" />
 
-      <div style={{ borderTop: "1px solid var(--line)" }}>
+      <div className="work-bento">
         {works.map((item) => (
-          <a
-            key={item.title}
-            href={item.href}
-            target={item.href !== "#" ? "_blank" : undefined}
-            rel={item.href !== "#" ? "noopener noreferrer" : undefined}
-            className="work-item"
-          >
-            <div className="flex items-baseline gap-6 flex-wrap">
-              <span
-                className="font-mono text-xs min-w-[50px]"
-                style={{ color: "var(--muted)" }}
-              >
-                {item.year}
-              </span>
-              <h3
-                className="work-title font-display font-semibold leading-none tracking-tight transition-all duration-300"
-                style={{
-                  fontSize: "clamp(36px, 6vw, 72px)",
-                  letterSpacing: "-0.03em",
-                }}
-              >
-                {item.title}
-              </h3>
-              <p
-                className="font-mono text-xs uppercase tracking-[0.1em]"
-                style={{ color: "var(--muted)" }}
-              >
-                {item.desc}
-              </p>
-            </div>
-
-            <div className="work-arrow">↗</div>
-
-            {/* Hover preview */}
-            <div className="work-preview" style={{ borderRadius: "12px" }}>
-              <div
-                className="w-full h-full"
-                style={{ background: item.gradient }}
-              />
-            </div>
-          </a>
+          <Card key={item.title} item={item} />
         ))}
       </div>
     </section>

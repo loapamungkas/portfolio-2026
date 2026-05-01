@@ -192,6 +192,7 @@ ul {
 
 .work-item:hover .work-title {
   color: var(--accent);
+  font-style: italic;
 }
 
 .work-item:hover .work-arrow {
@@ -297,6 +298,193 @@ ul {
   border-bottom-color: var(--accent);
 }
 
+/* ============ GRID ============ */
+.work-bento {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  .work-bento {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .work-bento {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============ CARD ============ */
+.card {
+  position: relative;
+  height: 340px;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.card--large {
+  grid-column: span 2;
+}
+
+@media (max-width: 600px) {
+  .work-bento {
+    grid-template-columns: 1fr;
+  }
+
+  .card--large {
+    grid-column: span 1;
+  }
+}
+
+/* IMAGE */
+.card__bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.card__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+/* HOVER ZOOM */
+.card:hover .card__bg img {
+  transform: scale(1.08);
+}
+
+/* 🔥 OVERLAY (INI YANG FIX MASALAH KAMU) */
+.card__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.6) 40%,
+    rgba(0, 0, 0, 0.3) 70%,
+    rgba(0, 0, 0, 0.1) 100%
+  );
+  transition: all 0.8s ease;
+}
+
+/* CONTENT */
+.card__content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  padding: 28px;
+  display: flex;
+  align-items: flex-end;
+  color: #fff;
+}
+
+.card__inner {
+  width: 100%;
+  transition: transform 0.8s ease;
+}
+
+/* TOP */
+.card__top {
+  display: flex;
+  justify-content: space-between;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+  margin-bottom: 6px;
+}
+
+/* TITLE */
+.card__title {
+  font-family: "Fraunces", serif;
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 600;
+  line-height: 1;
+  margin-bottom: 6px;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+}
+
+/* DESC */
+.card__desc {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  opacity: 0.75;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+/* HOVER CONTENT */
+.card__hover {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.8s ease;
+}
+
+.card:hover .card__overlay {
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.8) 40%,
+    rgba(0, 0, 0, 0.6) 70%,
+    rgba(0, 0, 0, 0.4) 100%
+  );
+  backdrop-filter: blur(5px);
+}
+
+.card:hover .card__inner {
+  transform: translateY(-20px);
+}
+
+.card:hover .card__hover {
+  max-height: 200px; /* cukup untuk isi */
+  opacity: 1;
+  transform: translateY(0);
+  margin-top: 10px;
+}
+
+/* BACK DESC */
+.card__back-desc {
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+/* TAGS */
+.card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.card__tags li {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 10px;
+  font-family: "JetBrains Mono", monospace;
+}
+
+/* CTA */
+.card__cta {
+  display: inline-block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.card__cta.disabled {
+  opacity: 0.5;
+}
+
+/* ============ HERO TITLE STAGGER ============ */
 /* Hero title stagger animation */
 .hero-line-inner {
   display: inline-block;

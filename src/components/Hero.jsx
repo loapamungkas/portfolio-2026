@@ -54,7 +54,7 @@ export default function Hero() {
           <h1
             className="font-display font-black leading-none tracking-tight"
             style={{
-              fontSize: "clamp(44px, 8.5vw, 88px)",
+              fontSize: "clamp(36px, 8vw, 88px)",
               letterSpacing: "-0.035em",
             }}
           >
